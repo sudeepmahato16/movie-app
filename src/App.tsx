@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect } from "react";
 import { Routes, Route } from "react-router-dom";
 import ReactGA from "react-ga4";
+import { Adsense } from "@ctrl/react-adsense";
 
 import {
   Header,
@@ -49,6 +50,15 @@ const App = () => {
         </ScrollToTop>
       </main>
 
+      {GOOGLE_AD_CLIENT && GOOGLE_AD_SLOT && (
+        <Adsense
+          client={GOOGLE_AD_CLIENT}
+          slot={GOOGLE_AD_SLOT}
+          style={{ display: "block" }}
+          format="auto"
+          responsive="true"
+        />
+      )}
       <Footer />
     </>
   );
